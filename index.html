@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Anai 🐿️💗 — Feliz primer aniversario</title>
+<meta name="theme-color" content="#c2185b">
+<style>
+  :root{
+    --rosa-fuerte:#ad1457;
+    --rosa:#e91e63;
+    --rosa-claro:#f8bbd0;
+    --rosa-pastel:#fce4ec;
+    --crema:#fff7fa;
+    --texto:#5d1030;
+    --texto-suave:#8a3a5c;
+    --dorado:#c98a2d;
+    --sombra:0 18px 45px rgba(173,20,87,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Georgia","Times New Roman",serif;
+    background:
+      radial-gradient(circle at 15% 10%, #ffd6e7 0, transparent 34rem),
+      radial-gradient(circle at 85% 20%, #ffe4ef 0, transparent 30rem),
+      linear-gradient(160deg,#fff0f6 0%,#fce4ec 45%,#f8bbd0 100%);
+    color:var(--texto);
+    min-height:100svh;
+    overflow-x:hidden;
+  }
+  canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+  /* ---------- PORTADA / SOBRE ---------- */
+  #portada{
+    position:fixed;inset:0;z-index:100;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;
+    padding:1.5rem;text-align:center;
+    background:
+      radial-gradient(circle at 50% 30%, #ffd9ea 0, transparent 26rem),
+      linear-gradient(165deg,#fff0f6,#f8bbd0 70%,#f48fb1);
+    transition:opacity .7s ease, visibility .7s;
+  }
+  #portada.oculta{opacity:0;visibility:hidden}
+  .para-quien{font-size:clamp(1rem,4vw,1.25rem);letter-spacing:.35em;text-transform:uppercase;color:var(--rosa-fuerte)}
+  .nombre-portada{
+    font-size:clamp(2.6rem,11vw,5rem);line-height:1;color:var(--rosa-fuerte);
+    font-style:italic;font-weight:700;
+    text-shadow:0 3px 0 #ffe3ef;
+  }
+  .sobre{position:relative;width:min(320px,82vw);aspect-ratio:1.55;cursor:pointer;animation:flotar 3s ease-in-out infinite;filter:drop-shadow(0 22px 25px rgba(173,20,87,.35))}
+  .sobre .cuerpo{position:absolute;inset:0;background:linear-gradient(150deg,#f06292,#ec407a);border-radius:14px}
+  .sobre .cuerpo::before,.sobre .cuerpo::after{
+    content:"";position:absolute;bottom:0;width:55%;height:100%;
+    background:linear-gradient(115deg,#f48fb1,#f06292);
+  }
+  .sobre .cuerpo::before{left:0;border-radius:14px 0 0 14px;clip-path:polygon(0 0,100% 52%,0 100%)}
+  .sobre .cuerpo::after{right:0;border-radius:0 14px 14px 0;clip-path:polygon(100% 0,0 52%,100% 100%);background:linear-gradient(245deg,#f48fb1,#f06292)}
+  .sobre .tapa{
+    position:absolute;left:0;right:0;top:0;height:56%;
+    background:linear-gradient(180deg,#d81b60,#ec407a);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    border-radius:14px 14px 0 0;
+    transform-origin:top center;transition:transform .8s cubic-bezier(.6,-0.2,.3,1.3);z-index:3;
+  }
+  .sobre .carta-mini{
+    position:absolute;left:8%;right:8%;top:10%;height:78%;z-index:2;
+    background:var(--crema);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2.2rem;transition:transform .8s ease;
+    box-shadow:inset 0 0 0 2px #f8bbd0;
+  }
+  .sobre .sello{
+    position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:4;
+    width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ffd54f,#c98a2d);
+    display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+    border:3px solid #fff3e0;box-shadow:0 6px 14px rgba(0,0,0,.25);
+    transition:transform .4s ease;
+  }
+  .sobre.abierto .tapa{transform:rotateX(178deg)}
+  .sobre.abierto .carta-mini{transform:translateY(-42%)}
+  .sobre.abierto .sello{transform:translate(-50%,-50%) scale(.4);opacity:0}
+  @keyframes flotar{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+  .toca{font-size:clamp(1.05rem,4.5vw,1.35rem);color:var(--rosa-fuerte);animation:latido 1.6s ease-in-out infinite}
+  @keyframes latido{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+  .fecha-portada{color:var(--texto-suave);font-style:italic}
+
+  /* ---------- TARJETA PRINCIPAL ---------- */
+  main{max-width:760px;margin:0 auto;padding:2rem 1.1rem 4rem;position:relative;z-index:1}
+  .hero{text-align:center;padding-top:1rem}
+  .hero .ardilla{width:min(230px,58vw);height:auto;filter:drop-shadow(0 10px 14px rgba(173,20,87,.25));animation:flotar 4s ease-in-out infinite}
+  h1{
+    font-size:clamp(2rem,8vw,3.4rem);line-height:1.12;color:var(--rosa-fuerte);
+    font-style:italic;margin:.4rem 0 .5rem;
+  }
+  .subtitulo{font-size:clamp(1.05rem,4vw,1.3rem);color:var(--texto-suave)}
+  .insignia{
+    display:inline-block;margin-top:1rem;padding:.5rem 1.2rem;border-radius:999px;
+    background:#fff;border:2px dashed var(--rosa);color:var(--rosa-fuerte);
+    font-size:clamp(.95rem,3.5vw,1.1rem);box-shadow:var(--sombra);
+  }
+  .insignia b{color:var(--dorado)}
+
+  section.tarjeta{
+    background:rgba(255,255,255,.82);
+    border:1px solid #f8bbd0;border-radius:22px;
+    box-shadow:var(--sombra);
+    padding:clamp(1.3rem,5vw,2.4rem);
+    margin-top:1.8rem;
+    backdrop-filter:blur(4px);
+  }
+  h2{font-style:italic;color:var(--rosa-fuerte);font-size:clamp(1.4rem,5vw,1.9rem);margin-bottom:1rem;text-align:center}
+  .carta p{font-size:clamp(1.02rem,3.6vw,1.18rem);line-height:1.75;margin-bottom:1.1rem;color:#6b1f40}
+  .carta p:first-of-type::first-letter{
+    font-size:2.6em;float:left;line-height:.85;padding-right:.12em;color:var(--rosa);font-style:italic;
+  }
+  .firma{text-align:right;font-style:italic;font-size:clamp(1.15rem,4vw,1.4rem);color:var(--rosa-fuerte);line-height:1.5}
+  .revelar{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .revelar.visible{opacity:1;transform:none}
+
+  /* Bellotas interactivas */
+  .bellotas{display:flex;justify-content:center;gap:clamp(.8rem,4vw,1.8rem);flex-wrap:wrap;margin:1rem 0 .4rem}
+  .bellota-btn{
+    background:none;border:none;cursor:pointer;font-size:clamp(2.6rem,10vw,3.6rem);
+    transition:transform .25s ease;line-height:1;
+  }
+  .bellota-btn:hover,.bellota-btn:focus-visible{transform:scale(1.18) rotate(-6deg);outline:none}
+  .bellota-btn:active{transform:scale(.92)}
+  #mensaje-bellota{
+    min-height:3.4em;text-align:center;font-style:italic;
+    font-size:clamp(1.05rem,4vw,1.25rem);color:var(--rosa-fuerte);
+    display:flex;align-items:center;justify-content:center;padding:.4rem .5rem;
+  }
+  .bellota-btn.abierta{filter:drop-shadow(0 0 12px rgba(201,138,45,.9));transform:scale(1.1)}
+
+  /* Lienzo donde se dibujan las sorpresas */
+  .escenario{
+    margin-top:1rem;opacity:0;transform:translateY(14px) scale(.98);
+    transition:opacity .6s ease,transform .6s ease;
+  }
+  .escenario.visible{opacity:1;transform:none}
+  .escenario canvas{
+    display:block;width:100%;height:auto;border-radius:18px;
+    background:radial-gradient(circle at 50% 38%,#fff 0%,#fff0f6 55%,#ffe0ee 100%);
+    border:2px dashed var(--rosa-claro);
+    box-shadow:inset 0 0 35px rgba(248,187,208,.55);
+  }
+  #pie-sorpresa{
+    text-align:center;font-style:italic;margin-top:.7rem;
+    color:var(--rosa-fuerte);font-size:clamp(1rem,3.8vw,1.2rem);min-height:1.6em;
+  }
+
+  .boton{
+    display:block;margin:1.6rem auto 0;cursor:pointer;
+    font-family:inherit;font-size:clamp(1.05rem,4vw,1.25rem);font-style:italic;
+    color:#fff;background:linear-gradient(135deg,var(--rosa),var(--rosa-fuerte));
+    border:none;border-radius:999px;padding:.95rem 2.2rem;
+    box-shadow:0 12px 25px rgba(173,20,87,.35);
+    transition:transform .2s ease;
+  }
+  .boton:hover,.boton:active{transform:scale(1.05)}
+
+  .cierre{text-align:center;margin-top:2.6rem}
+  .cierre .grande{font-size:clamp(1.7rem,7vw,2.6rem);font-style:italic;color:var(--rosa-fuerte)}
+  .cierre .chico{color:var(--texto-suave);font-style:italic;margin-top:.4rem}
+  .huellitas{font-size:1.3rem;letter-spacing:.6em;opacity:.75;margin-top:1rem}
+
+  .corazon-flotante{position:fixed;bottom:-3rem;z-index:55;pointer-events:none;animation:subir linear forwards}
+  @keyframes subir{to{transform:translateY(-112svh) rotate(24deg);opacity:0}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- PORTADA -->
+<div id="portada">
+  <p class="para-quien">Para</p>
+  <p class="nombre-portada">Anai 🐿️</p>
+  <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir la tarjeta">
+    <div class="cuerpo"></div>
+    <div class="carta-mini">💌</div>
+    <div class="tapa"></div>
+    <div class="sello">🌰</div>
+  </div>
+  <p class="toca">💗 Toca para abrir tu regalo 💗</p>
+  <p class="fecha-portada">10 de diciembre — nuestro primer año</p>
+</div>
+
+<main id="contenido" hidden>
+  <!-- HERO -->
+  <header class="hero revelar">
+    <!-- Ardilla con su bellota -->
+    <svg class="ardilla" viewBox="0 0 240 220" role="img" aria-label="Una ardilla sosteniendo una bellota">
+      <path d="M70 180 C20 150 25 70 75 40 C105 22 135 40 130 72 C126 98 100 105 92 128 C85 148 95 170 112 182 Z" fill="#a9713d"/>
+      <path d="M72 168 C38 140 42 82 78 56 C96 43 116 52 114 70 C112 86 96 90 88 104 C80 118 88 140 100 152 C86 158 76 162 72 168Z" fill="#c98a54"/>
+      <ellipse cx="150" cy="150" rx="52" ry="58" fill="#b57a42"/>
+      <ellipse cx="144" cy="162" rx="32" ry="42" fill="#fbe3c2"/>
+      <circle cx="158" cy="82" r="38" fill="#c98a54"/>
+      <path d="M132 52 L140 24 L158 46 Z" fill="#b57a42"/>
+      <path d="M172 48 L192 26 L192 58 Z" fill="#b57a42"/>
+      <path d="M136 46 L142 30 L152 44 Z" fill="#f8bbd0"/>
+      <path d="M178 46 L190 32 L188 54 Z" fill="#f8bbd0"/>
+      <circle cx="170" cy="78" r="6" fill="#3a2410"/>
+      <circle cx="172" cy="76" r="2" fill="#fff"/>
+      <ellipse cx="188" cy="94" rx="9" ry="7" fill="#8a5a2b"/>
+      <path d="M182 102 Q190 110 198 102" stroke="#8a5a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="150" cy="92" rx="10" ry="6" fill="#f48fb1" opacity=".65"/>
+      <path d="M110 140 Q120 172 148 176" stroke="#b57a42" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M196 136 Q186 168 158 176" stroke="#b57a42" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <!-- bellota -->
+      <g>
+        <path d="M146 168 C146 188 158 202 168 208 C178 202 190 188 190 168 Z" fill="#a9713d"/>
+        <path d="M142 166 C142 154 156 148 168 148 C180 148 194 154 194 166 C194 172 190 176 168 176 C146 176 142 172 142 166Z" fill="#6d4520"/>
+        <rect x="164" y="138" width="8" height="12" rx="4" fill="#6d4520"/>
+      </g>
+      <ellipse cx="104" cy="206" rx="34" ry="9" fill="#0e0e0e" opacity=".10"/>
+    </svg>
+    <h1>Feliz primer aniversario</h1>
+    <p class="subtitulo">Un año de novios, mi ardilla preciosa 🐿️💗</p>
+    <p class="insignia">📅 10 de diciembre &nbsp;·&nbsp; <b>365 días contigo</b></p>
+  </header>
+
+  <!-- BELLOTAS INTERACTIVAS -->
+  <section class="tarjeta revelar" aria-label="Bellotas sorpresa">
+    <h2>🌰 Toca una bellota, guardan un secreto</h2>
+    <div class="bellotas">
+      <button class="bellota-btn" type="button" aria-label="Bellota uno: un corazón para Anai">🌰</button>
+      <button class="bellota-btn" type="button" aria-label="Bellota dos: un ramo de lirios rosados">🌰</button>
+      <button class="bellota-btn" type="button" aria-label="Bellota tres: una ardilla con su bellota">🌰</button>
+      <button class="bellota-btn" type="button" aria-label="Bellota cuatro: Marcelo y Anai, 10 de diciembre">🌰</button>
+    </div>
+    <div id="escenario-sorpresa" class="escenario" hidden>
+      <canvas id="dibujoSorpresa" width="640" height="500" role="img" aria-label="Dibujo animado que se traza en vivo"></canvas>
+      <p id="pie-sorpresa"></p>
+    </div>
+    <p id="mensaje-bellota">Toca una bellota y mira lo que dibuja para ti… 🐿️💗</p>
+  </section>
+
+  <!-- CARTA -->
+  <section class="tarjeta carta revelar" aria-label="Carta de aniversario">
+    <h2>💌 Mi carta para ti, Anai</h2>
+    <p>Hola, Anai. Finalmente llega nuestro real aniversario: un año de novios. Sé que en todo ese tiempo pasamos por mucho; hubo errores de ambas partes y tampoco te voy a negar que he sido un pésimo novio. Hubo veces en que no me sentí lo suficiente para ti, solo podía reprimirme yo solo, pero ante ti siempre traté de sonreír.</p>
+    <p>Ambos pasamos por momentos difíciles y, pese a todo, no nos dejamos. Contigo me llevo mejor que conmigo mismo: sientes mi energía, entiendes mi humor, nuestras ocurrencias encajan como engranajes perfectos, y seguramente por tener tanto en común es que no fuimos capaces de dejarnos.</p>
+    <p>Debemos reconocer ambos que hay acciones que no estamos cambiando, especialmente cuando nos ponemos límites: cuando el otro no respeta los límites, las cosas se tornan hostiles. Muchas veces peleamos por eso y siguen siendo las mismas situaciones las que nos hacen pelear. Pese a todo, yo siempre estuve contigo; solo que me lastima ver que no te importen mis límites y que sigas haciendo cosas que hacías en aquellas ocasiones. Aún me lastima el miedo de que aquellas cosas que sabes vuelvan a suceder.</p>
+    <p>Por favor, no me odies por aún sentir el dolor de todo aquello, pues soy humano y también tengo sentimientos que fueron lastimados. No recuerdo todo eso por mi querer: son sentimientos lastimados. Pero tampoco voy a negar que en diversas maneras yo te he lastimado; me gustaría indagar sobre eso para hacer una reflexión, aunque esa parte solo se ve desde tu punto de vista y de seguro lo tienes tú entre tus emociones.</p>
+    <p>A estas alturas no sé qué opines de nuestra relación, pero viste que hemos superado muchos obstáculos, hemos convivido mucho; tantas cosas personales que solo tú y yo sabemos, cosas que con ninguna otra persona haríamos. Nuestra conexión es impresionante, estoy muy impresionado por eso, por haber conectado tanto contigo.</p>
+    <p>Ya no fingimos decencia frente al otro: cuando estamos juntos podemos ser nosotros mismos sin actuar papeles de personas que no somos, y eso es lo más hermoso de esta relación. A diferencia de otras, donde se forzan a ser alguien que no son frente a sus parejas, nosotros no: sí podemos ser nosotros mismos.</p>
+    <p>Sé que no fui el novio perfecto, pero créeme que en cada oportunidad di lo mejor de mí para hacerte feliz, aunque dentro de mí me estaba muriendo porque no me sentía lo suficiente para ti y siempre sonreía frente a ti. Quizás tus amigos sean más importantes que yo, no lo sé. Lo único que sé es que te amo, y te juro que eso es la verdad.</p>
+    <p>Tal vez no fue accidente que nos conozcamos y que hayamos empezado a salir, porque nunca jamás en toda mi vida me imagino conectar con alguien más como lo hice contigo. Por eso tú eres única, y solo puedo decir que te amo. Gracias por las ocasiones que me hiciste feliz.</p>
+    <p style="text-align:center;font-size:1.5rem">Te amo, mi ardilla preciosa. 🐿️💗</p>
+    <p class="firma">— Marcelo</p>
+  </section>
+
+  <!-- BOTÓN SORPRESA -->
+  <section class="tarjeta revelar" style="text-align:center">
+    <h2>¿Lista para celebrar? 🎉</h2>
+    <p style="color:var(--texto-suave);font-style:italic">Un último detalle, solo para ti:</p>
+    <button class="boton" id="btn-fiesta" type="button">🌰 ¡Que lluevan corazones y bellotas! 💗</button>
+  </section>
+
+  <footer class="cierre revelar">
+    <p class="grande">Feliz aniversario, Anai</p>
+    <p class="chico">10 de diciembre · Un año siendo nosotros 🐿️🌰💗</p>
+    <p class="huellitas" aria-hidden="true">🐾 🌰 🐾 🌰 🐾</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var portada = document.getElementById('portada');
+  var sobre   = document.getElementById('sobre');
+  var contenido = document.getElementById('contenido');
+  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Confeti de corazones y bellotas ---------- */
+  var canvas = document.getElementById('confetti');
+  var ctx = canvas.getContext('2d');
+  var piezas = [];
+  var animando = false;
+
+  function tamCanvas(){
+    canvas.width  = window.innerWidth  * window.devicePixelRatio;
+    canvas.height = window.innerHeight * window.devicePixelRatio;
+  }
+  window.addEventListener('resize', tamCanvas);
+  tamCanvas();
+
+  function nuevaPieza(desdeArriba){
+    var emojis = ['💗','💖','🌰','🐿️','💕','✨'];
+    return {
+      x: Math.random() * canvas.width,
+      y: desdeArriba ? -40 : Math.random() * canvas.height * 0.7,
+      vx: (Math.random() - .5) * 2,
+      vy: 2 + Math.random() * 3.2,
+      tam: (16 + Math.random() * 22) * window.devicePixelRatio,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - .5) * .12,
+      emoji: emojis[Math.floor(Math.random() * emojis.length)],
+      vida: 1
+    };
+  }
+  function lanzarConfeti(cantidad){
+    if (reducido) return;
+    for (var i = 0; i < cantidad; i++) piezas.push(nuevaPieza(true));
+    if (!animando){ animando = true; requestAnimationFrame(dibujar); }
+  }
+  function dibujar(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    piezas = piezas.filter(function(p){ return p.y < canvas.height + 60 && p.vida > 0; });
+    piezas.forEach(function(p){
+      p.x += p.vx + Math.sin(p.y * .02);
+      p.y += p.vy;
+      p.rot += p.vr;
+      if (p.y > canvas.height - 120) p.vida -= .012;
+      ctx.save();
+      ctx.globalAlpha = Math.max(p.vida, 0);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.font = p.tam + 'px serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(p.emoji, 0, 0);
+      ctx.restore();
+    });
+    if (piezas.length){ requestAnimationFrame(dibujar); }
+    else { animando = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+
+  /* ---------- Abrir la tarjeta ---------- */
+  var abierta = false;
+  function abrir(){
+    if (abierta) return;
+    abierta = true;
+    sobre.classList.add('abierto');
+    setTimeout(function(){
+      portada.classList.add('oculta');
+      contenido.hidden = false;
+      window.scrollTo(0, 0);
+      lanzarConfeti(70);
+      setTimeout(function(){ portada.style.display = 'none'; }, 800);
+    }, reducido ? 50 : 750);
+  }
+  sobre.addEventListener('click', abrir);
+  sobre.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); }
+  });
+
+  /* ---------- Corazones flotantes ---------- */
+  function soltarCorazon(){
+    if (reducido) return;
+    var c = document.createElement('span');
+    c.className = 'corazon-flotante';
+    c.textContent = ['💗','💖','🌰','🐿️'][Math.floor(Math.random() * 4)];
+    c.style.left = (Math.random() * 96) + 'vw';
+    c.style.fontSize = (16 + Math.random() * 20) + 'px';
+    c.style.animationDuration = (6 + Math.random() * 5) + 's';
+    document.body.appendChild(c);
+    setTimeout(function(){ c.remove(); }, 12000);
+  }
+  setInterval(soltarCorazon, 1600);
+
+  /* ---------- Revelar secciones al bajar ---------- */
+  var obs = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('visible'); obs.unobserve(en.target); }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.revelar').forEach(function(el){ obs.observe(el); });
+
+  /* ---------- Bellotas sorpresa: dibujos que se trazan en vivo ---------- */
+  var dibCanvas = document.getElementById('dibujoSorpresa');
+  var dctx = dibCanvas.getContext('2d');
+  var escenario = document.getElementById('escenario-sorpresa');
+  var pieSorpresa = document.getElementById('pie-sorpresa');
+  var mensaje = document.getElementById('mensaje-bellota');
+  var W = 640, H = 500;
+
+  function clamp(v){ return Math.max(0, Math.min(1, v)); }
+  function tramo(p, ini, fin){ return clamp((p - ini) / (fin - ini)); }
+  function gradiente(ctx){
+    var g = ctx.createLinearGradient(60, 0, W - 60, H);
+    g.addColorStop(0, '#e91e63');
+    g.addColorStop(.55, '#ec407a');
+    g.addColorStop(1, '#c98a2d');
+    return g;
+  }
+  function preparar(pts){
+    var seg = [], total = 0, i, dx, dy, l;
+    for (i = 1; i < pts.length; i++){
+      dx = pts[i][0] - pts[i-1][0]; dy = pts[i][1] - pts[i-1][1];
+      l = Math.sqrt(dx*dx + dy*dy);
+      seg.push(l); total += l;
+    }
+    return { pts: pts, seg: seg, total: total };
+  }
+  function puntoEn(prep, p){
+    var dist = prep.total * clamp(p), i = 0;
+    while (i < prep.seg.length && dist > prep.seg[i]){ dist -= prep.seg[i]; i++; }
+    if (i >= prep.seg.length) return prep.pts[prep.pts.length - 1];
+    var t = prep.seg[i] ? dist / prep.seg[i] : 0;
+    var a = prep.pts[i], b = prep.pts[i+1];
+    return [a[0] + (b[0]-a[0]) * t, a[1] + (b[1]-a[1]) * t];
+  }
+  function trazo(ctx, prep, p, estilo, ancho){
+    if (p <= 0) return;
+    var dist = prep.total * clamp(p), i;
+    ctx.save();
+    ctx.strokeStyle = estilo; ctx.lineWidth = ancho;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(233,30,99,.45)'; ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.moveTo(prep.pts[0][0], prep.pts[0][1]);
+    for (i = 1; i < prep.pts.length; i++){
+      if (dist <= 0) break;
+      if (dist >= prep.seg[i-1]){
+        ctx.lineTo(prep.pts[i][0], prep.pts[i][1]);
+        dist -= prep.seg[i-1];
+      } else {
+        var t = prep.seg[i-1] ? dist / prep.seg[i-1] : 0;
+        var a = prep.pts[i-1], b = prep.pts[i];
+        ctx.lineTo(a[0] + (b[0]-a[0]) * t, a[1] + (b[1]-a[1]) * t);
+        dist = 0;
+      }
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+  function rellenar(ctx, prep, alfa, color){
+    var i;
+    ctx.save();
+    ctx.globalAlpha = alfa; ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(prep.pts[0][0], prep.pts[0][1]);
+    for (i = 1; i < prep.pts.length; i++) ctx.lineTo(prep.pts[i][0], prep.pts[i][1]);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function bezQuad(a, c, b, n){
+    var pts = [], i, t;
+    for (i = 0; i <= n; i++){
+      t = i / n;
+      pts.push([
+        (1-t)*(1-t)*a[0] + 2*(1-t)*t*c[0] + t*t*b[0],
+        (1-t)*(1-t)*a[1] + 2*(1-t)*t*c[1] + t*t*b[1]
+      ]);
+    }
+    return pts;
+  }
+  function bezCub(a, c1, c2, b, n){
+    var pts = [], i, t, u;
+    for (i = 0; i <= n; i++){
+      t = i / n; u = 1 - t;
+      pts.push([
+        u*u*u*a[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*b[0],
+        u*u*u*a[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*b[1]
+      ]);
+    }
+    return pts;
+  }
+  function unir(arrs){
+    var out = [], i, j;
+    for (i = 0; i < arrs.length; i++)
+      for (j = (i === 0 ? 0 : 1); j < arrs[i].length; j++) out.push(arrs[i][j]);
+    return out;
+  }
+  function espejar(prep){
+    return preparar(prep.pts.map(function(pt){ return [W - pt[0], pt[1]]; }));
+  }
+  function corazonPts(cx, cy, esc, n){
+    var pts = [], i, t, a;
+    for (i = 0; i <= n; i++){
+      a = (i / n) * Math.PI * 2;
+      pts.push([
+        cx + esc * 16 * Math.pow(Math.sin(a), 3),
+        cy - esc * (13*Math.cos(a) - 5*Math.cos(2*a) - 2*Math.cos(3*a) - Math.cos(4*a))
+      ]);
+    }
+    return pts;
+  }
+  function elipsePts(cx, cy, ejeA, ejeB, ux, uy, vx, vy, n){
+    var pts = [], i, t;
+    for (i = 0; i <= n; i++){
+      t = (i / n) * Math.PI * 2 - Math.PI / 2;
+      pts.push([
+        cx + ejeA * Math.cos(t) * ux + ejeB * Math.sin(t) * vx,
+        cy + ejeA * Math.cos(t) * uy + ejeB * Math.sin(t) * vy
+      ]);
+    }
+    return pts;
+  }
+  function brilloPunta(ctx, prep, p){
+    if (p <= 0 || p >= 1) return;
+    var pt = puntoEn(prep, p);
+    ctx.save();
+    ctx.fillStyle = '#c98a2d';
+    ctx.shadowColor = 'rgba(201,138,45,.9)'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(pt[0], pt[1], 9, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  var animId = 0;
+  function reproducir(dibujarFn, duracion){
+    var id = ++animId;
+    if (reducido){ dibujarFn(dctx, 1); return; }
+    var ini = null;
+    function frame(ts){
+      if (id !== animId) return;
+      if (!ini) ini = ts;
+      var p = Math.min((ts - ini) / duracion, 1);
+      dibujarFn(dctx, p);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* 🌰 1: Corazón con el nombre de Anai */
+  var CORAZON = preparar(corazonPts(320, 242, 10.6, 160));
+  function dibujarCorazon(ctx, p){
+    ctx.clearRect(0, 0, W, H);
+    trazo(ctx, CORAZON, p, gradiente(ctx), 8);
+    brilloPunta(ctx, CORAZON, p);
+    var a = tramo(p, .84, 1);
+    if (a > 0){
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ad1457';
+      ctx.font = 'italic 700 80px Georgia, serif';
+      ctx.shadowColor = 'rgba(248,187,208,.9)'; ctx.shadowBlur = 18;
+      ctx.fillText('Anai', 320, 258);
+      ctx.shadowBlur = 0;
+      ctx.font = 'italic 27px Georgia, serif';
+      ctx.fillStyle = '#8a3a5c';
+      ctx.fillText('~ Zulema Anai Mamani Tito ~', 320, 308);
+      ctx.font = '36px serif';
+      ctx.fillText('✨', 128, 128);
+      ctx.fillText('💗', 500, 150);
+      ctx.fillText('💗', 150, 352);
+      ctx.fillText('✨', 492, 360);
+      ctx.restore();
+    }
+  }
+
+  /* 🌰 2: Un ramo de lirios rosados */
+  function formaPunta(base, tip, anch){
+    var dx = tip[0] - base[0], dy = tip[1] - base[1];
+    var len = Math.sqrt(dx*dx + dy*dy) || 1;
+    var vx = -dy / len, vy = dx / len;
+    var mid = [base[0] + dx * .5, base[1] + dy * .5];
+    return preparar(unir([
+      bezQuad(base, [mid[0] + vx * anch, mid[1] + vy * anch], tip, 22),
+      bezQuad(tip, [mid[0] - vx * anch, mid[1] - vy * anch], base, 22)
+    ]));
+  }
+  function dirDesdeVertical(ang){
+    return [Math.sin(ang), -Math.cos(ang)];
+  }
+  var LIRIOS = [];
+  (function(){
+    var defs = [
+      [320, 128, 0, 118],
+      [202, 172, -.55, 98],
+      [438, 172, .55, 98],
+      [242, 242, -.28, 86],
+      [398, 242, .28, 86]
+    ];
+    defs.forEach(function(d){
+      var cx = d[0], cy = d[1], rot = d[2], largo = d[3];
+      var angs = [-1.15, -.55, 0, .55, 1.15];
+      var factores = [.68, .85, 1, .85, .68];
+      var petalos = [], nervios = [], estambres = [], k, a, u, tip;
+      for (k = 0; k < angs.length; k++){
+        a = rot + angs[k];
+        u = dirDesdeVertical(a);
+        tip = [cx + u[0] * largo * factores[k], cy + u[1] * largo * factores[k]];
+        petalos.push(formaPunta([cx, cy], tip, largo * factores[k] * .26));
+        nervios.push(preparar(bezQuad([cx, cy],
+          [cx + u[0] * largo * factores[k] * .55, cy + u[1] * largo * factores[k] * .55], tip, 16)));
+      }
+      [-.35, -.12, .12, .35].forEach(function(off){
+        var u2 = dirDesdeVertical(rot + off);
+        estambres.push([cx + u2[0] * largo * .6, cy + u2[1] * largo * .6]);
+      });
+      LIRIOS.push({ centro: [cx, cy], petalos: petalos, nervios: nervios, estambres: estambres });
+    });
+  })();
+  var TALLOS_LIRIO = LIRIOS.map(function(l){
+    return preparar(bezQuad([320, 438],
+      [(320 + l.centro[0]) / 2, 340], [l.centro[0], l.centro[1] + 14], 30));
+  });
+  var HOJAS_RAMO = [
+    formaPunta([320, 415], [168, 252], 26),
+    formaPunta([320, 425], [472, 252], 26),
+    formaPunta([320, 405], [320, 205], 22)
+  ];
+  var PAPEL_RAMO = preparar(unir([
+    bezCub([248, 252], [256, 352], [298, 424], [320, 458], 30),
+    bezQuad([320, 458], [352, 472], [392, 458], 16),
+    bezCub([392, 458], [342, 424], [384, 352], [392, 252], 30),
+    bezQuad([392, 252], [320, 292], [248, 252], 24)
+  ]));
+  var LAZO_IZQ = preparar(unir([
+    bezCub([320, 446], [282, 424], [258, 430], [268, 452], 20),
+    bezCub([268, 452], [282, 472], [308, 464], [320, 446], 20)
+  ]));
+  var LAZO_DER = espejar(LAZO_IZQ);
+  function dibujarLirios(ctx, p){
+    ctx.clearRect(0, 0, W, H);
+    var pTallos = tramo(p, .05, .3);
+    var pHojas = tramo(p, .24, .46);
+    var pPapel = tramo(p, .12, .38);
+    var pFlores = tramo(p, .42, .94);
+    var pLazo = tramo(p, .9, 1);
+    var i, j;
+    if (pTallos > 0) TALLOS_LIRIO.forEach(function(t){ trazo(ctx, t, pTallos, '#558b2f', 6); });
+    if (pHojas > 0) HOJAS_RAMO.forEach(function(h){
+      trazo(ctx, h, pHojas, '#66bb6a', 6);
+      if (pHojas >= 1) rellenar(ctx, h, .45, '#a5d6a7');
+    });
+    if (pPapel > 0){
+      trazo(ctx, PAPEL_RAMO, pPapel, '#e91e63', 6);
+      if (pPapel >= 1) rellenar(ctx, PAPEL_RAMO, .3, '#f8bbd0');
+    }
+    for (i = 0; i < LIRIOS.length; i++){
+      var lirio = LIRIOS[i];
+      var local = clamp(pFlores * LIRIOS.length - i);
+      if (local <= 0) continue;
+      for (j = 0; j < lirio.petalos.length; j++){
+        var lp = clamp(local * lirio.petalos.length - j);
+        if (lp <= 0) continue;
+        trazo(ctx, lirio.petalos[j], lp, '#ad1457', 5);
+        if (lp >= 1){
+          rellenar(ctx, lirio.petalos[j], .55, '#f8bbd0');
+          trazo(ctx, lirio.nervios[j], 1, 'rgba(194,24,91,.55)', 3);
+        }
+      }
+      var aEst = tramo(local, .82, 1);
+      if (aEst > 0){
+        ctx.save();
+        ctx.globalAlpha = aEst;
+        ctx.strokeStyle = '#c98a2d'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        lirio.estambres.forEach(function(tip){
+          ctx.beginPath();
+          ctx.moveTo(lirio.centro[0], lirio.centro[1]);
+          ctx.lineTo(tip[0], tip[1]);
+          ctx.stroke();
+          ctx.fillStyle = '#c98a2d';
+          ctx.beginPath(); ctx.arc(tip[0], tip[1], 6, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
+    }
+    if (pLazo > 0){
+      trazo(ctx, LAZO_IZQ, pLazo, '#c98a2d', 6);
+      trazo(ctx, LAZO_DER, pLazo, '#c98a2d', 6);
+      if (pLazo >= 1){
+        ctx.save();
+        ctx.fillStyle = '#c98a2d';
+        ctx.beginPath(); ctx.arc(320, 446, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
+    var a = tramo(p, .94, 1);
+    if (a > 0){
+      ctx.save();
+      ctx.globalAlpha = a; ctx.textAlign = 'center';
+      ctx.font = 'italic 33px Georgia, serif'; ctx.fillStyle = '#ad1457';
+      ctx.fillText('Un ramo de lirios para ti 💗', 320, 490);
+      ctx.restore();
+    }
+  }
+
+  /* 🌰 3: Ardilla minimalista con su bellota */
+  var SUELO = preparar(bezQuad([115, 452], [320, 468], [525, 452], 30));
+  /* Versión minimalista: cola de medialuna + cuerpo de una sola pieza suave */
+  var COLA_MIN = preparar(unir([
+    bezCub([248, 438], [118, 412], [76, 262], [158, 100], 36),
+    bezCub([158, 100], [206, 122], [226, 216], [278, 302], 36),
+    bezQuad([278, 302], [258, 370], [248, 438], 20)
+  ]));
+  var CUERPO_MIN = preparar(unir([
+    bezCub([248, 438], [238, 382], [252, 336], [278, 302], 26),
+    bezCub([278, 302], [292, 262], [300, 236], [318, 208], 24),
+    bezCub([318, 208], [322, 178], [330, 156], [338, 128], 20),
+    bezCub([338, 128], [350, 150], [358, 158], [368, 164], 16),
+    bezCub([368, 164], [386, 138], [399, 132], [412, 122], 18),
+    bezCub([412, 122], [420, 150], [416, 168], [408, 182], 18),
+    bezCub([408, 182], [404, 216], [438, 219], [452, 238], 24),
+    bezCub([452, 238], [454, 268], [426, 294], [408, 318], 24),
+    bezCub([408, 318], [398, 361], [395, 406], [392, 438], 24),
+    bezQuad([392, 438], [320, 454], [248, 438], 20)
+  ]));
+  var COLA_DETALLE = preparar(bezCub([258, 412], [152, 382], [122, 242], [186, 142], 34));
+  var BRAZO_MIN = preparar(bezQuad([402, 326], [428, 342], [444, 346], 18));
+  var BELLOTA_MIN = preparar(unir([
+    bezCub([468, 396], [452, 376], [440, 362], [438, 340], 22),
+    bezCub([438, 340], [444, 316], [492, 316], [498, 340], 22),
+    bezCub([498, 340], [496, 362], [484, 376], [468, 396], 22)
+  ]));
+  var TAPA_MIN = preparar(unir([
+    bezCub([438, 340], [444, 316], [492, 316], [498, 340], 18),
+    bezQuad([498, 340], [468, 354], [438, 340], 14)
+  ]));
+  var TALLO_MIN = preparar(bezQuad([468, 318], [472, 306], [478, 298], 10));
+  function dibujarArdilla(ctx, p){
+    ctx.clearRect(0, 0, W, H);
+    var pSuelo = tramo(p, 0, .12);
+    var pCola = tramo(p, .06, .36);
+    var pCuerpo = tramo(p, .3, .62);
+    var pRelleno = tramo(p, .56, .74);
+    var pBellota = tramo(p, .72, .88);
+    var pDetalle = tramo(p, .86, 1);
+    var trazoColor = '#7a4a21';
+    var rellenoColor = '#dda15e';
+    if (pSuelo > 0) trazo(ctx, SUELO, pSuelo, '#c98a2d', 5);
+    if (pCola > 0){
+      trazo(ctx, COLA_MIN, pCola, trazoColor, 6);
+      brilloPunta(ctx, COLA_MIN, pCola);
+    }
+    if (pCuerpo > 0){
+      trazo(ctx, CUERPO_MIN, pCuerpo, trazoColor, 6);
+      brilloPunta(ctx, CUERPO_MIN, pCuerpo);
+    }
+    if (pRelleno > 0){
+      rellenar(ctx, COLA_MIN, pRelleno, rellenoColor);
+      rellenar(ctx, CUERPO_MIN, pRelleno, rellenoColor);
+      ctx.save();
+      ctx.globalAlpha = pRelleno;
+      trazo(ctx, COLA_DETALLE, 1, 'rgba(255,243,224,.9)', 5);
+      ctx.restore();
+    }
+    if (pRelleno > 0){
+      ctx.save();
+      ctx.globalAlpha = pRelleno;
+      // pancita clarita
+      ctx.fillStyle = '#fbe3c2';
+      ctx.beginPath(); ctx.ellipse(342, 366, 56, 70, -.1, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    if (pBellota > 0){
+      trazo(ctx, BELLOTA_MIN, pBellota, '#7a4a21', 6);
+      if (pBellota >= 1){
+        rellenar(ctx, BELLOTA_MIN, .96, '#a9713d');
+        rellenar(ctx, TAPA_MIN, .96, '#6d4520');
+        trazo(ctx, TALLO_MIN, 1, '#6d4520', 6);
+      }
+      trazo(ctx, BRAZO_MIN, pBellota, trazoColor, 6);
+    }
+    if (pDetalle > 0){
+      ctx.save();
+      ctx.globalAlpha = pDetalle;
+      ctx.lineCap = 'round';
+      // ojito y nariz: solo dos puntitos
+      ctx.fillStyle = '#3a2410';
+      ctx.beginPath(); ctx.arc(406, 217, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(447, 238, 5, 0, Math.PI * 2); ctx.fill();
+      // sonrisita
+      ctx.strokeStyle = '#7a4a21'; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.arc(428, 248, 13, .2 * Math.PI, .85 * Math.PI); ctx.stroke();
+      // mejilla rosada
+      ctx.globalAlpha = pDetalle * .7; ctx.fillStyle = '#f48fb1';
+      ctx.beginPath(); ctx.ellipse(402, 247, 15, 9, -.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    var a = tramo(p, .92, 1);
+    if (a > 0){
+      ctx.save();
+      ctx.globalAlpha = a; ctx.textAlign = 'center';
+      ctx.font = 'italic 34px Georgia, serif'; ctx.fillStyle = '#ad1457';
+      ctx.fillText('Mi ardilla preciosa 🐿️', 320, 490);
+      ctx.restore();
+    }
+  }
+
+  /* 🌰 4: Marcelo ♥ Anai dentro de un corazón, con la fecha */
+  var CORAZON_MA = preparar(corazonPts(320, 248, 8.2, 140));
+  function dibujarMA(ctx, p){
+    ctx.clearRect(0, 0, W, H);
+    var g = gradiente(ctx);
+    var pCor = tramo(p, 0, .52);
+    var pAro = tramo(p, .46, .66);
+    var pMinis = tramo(p, .58, .86);
+    var aMarcelo = tramo(p, .6, .76);
+    var aCorazoncito = tramo(p, .74, .86);
+    var aAnai = tramo(p, .84, .98);
+    var i, ang, local, esc;
+    trazo(ctx, CORAZON_MA, pCor, g, 8);
+    brilloPunta(ctx, CORAZON_MA, pCor);
+    if (pCor >= 1) rellenar(ctx, CORAZON_MA, .18, '#fce4ec');
+    if (pAro > 0){
+      ctx.save();
+      ctx.strokeStyle = '#c98a2d'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.setLineDash([1, 16]);
+      ctx.beginPath();
+      ctx.arc(320, 248, 172, -Math.PI / 2, -Math.PI / 2 + pAro * Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (pMinis > 0){
+      for (i = 0; i < 12; i++){
+        local = clamp(pMinis * 12 - i);
+        if (local <= 0) continue;
+        ang = i * Math.PI / 6 - Math.PI / 2;
+        esc = 1.9 * local;
+        var mini = corazonPts(320 + 172 * Math.cos(ang), 248 + 172 * Math.sin(ang), esc, 26);
+        ctx.save();
+        ctx.globalAlpha = .9; ctx.fillStyle = i % 2 ? '#c98a2d' : '#e91e63';
+        ctx.beginPath();
+        ctx.moveTo(mini[0][0], mini[0][1]);
+        mini.forEach(function(pt){ ctx.lineTo(pt[0], pt[1]); });
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+    }
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.shadowColor = 'rgba(248,187,208,.9)'; ctx.shadowBlur = 14;
+    if (aMarcelo > 0){
+      ctx.globalAlpha = aMarcelo;
+      ctx.fillStyle = '#ad1457';
+      ctx.font = 'italic 700 60px Georgia, serif';
+      ctx.fillText('Marcelo', 320, 232);
+    }
+    if (aCorazoncito > 0){
+      ctx.globalAlpha = aCorazoncito;
+      ctx.fillStyle = '#c98a2d';
+      ctx.font = '44px Georgia, serif';
+      ctx.fillText('♥', 320, 282);
+    }
+    if (aAnai > 0){
+      ctx.globalAlpha = aAnai;
+      ctx.fillStyle = '#ad1457';
+      ctx.font = 'italic 700 60px Georgia, serif';
+      ctx.fillText('Anai', 320, 332);
+    }
+    ctx.shadowBlur = 0;
+    if (aAnai > 0){
+      ctx.globalAlpha = aAnai;
+      ctx.font = '30px Georgia, serif'; ctx.fillStyle = '#8a3a5c';
+      ctx.fillText('10 · 12 — 365 días contigo', 320, 472);
+    }
+    ctx.restore();
+  }
+
+  var sorpresas = [
+    { dibujar: dibujarCorazon, dur: 3400,
+      pie: '💗 Un corazón trazado solo para ti, Anai',
+      mensaje: '💗 "Contigo me llevo mejor que conmigo mismo."' },
+    { dibujar: dibujarLirios, dur: 5400,
+      pie: '🌷 Un ramo de lirios rosados, tus flores favoritas',
+      mensaje: '🌷 "Nuestras ocurrencias encajan como engranajes perfectos."' },
+    { dibujar: dibujarArdilla, dur: 4400,
+      pie: '🐿️ Una ardillita con su bellota… como tú',
+      mensaje: '🐿️ "Ya no fingimos: frente al otro podemos ser nosotros mismos."' },
+    { dibujar: dibujarMA, dur: 5200,
+      pie: '💗 Marcelo ♥ Anai — 10 de diciembre, por siempre',
+      mensaje: '💗 "Te amo, mi ardilla preciosa." — y es la verdad.' }
+  ];
+
+  document.querySelectorAll('.bellota-btn').forEach(function(btn, i){
+    btn.addEventListener('click', function(){
+      var s = sorpresas[i];
+      btn.classList.add('abierta');
+      escenario.hidden = false;
+      requestAnimationFrame(function(){ escenario.classList.add('visible'); });
+      pieSorpresa.textContent = s.pie;
+      mensaje.textContent = s.mensaje;
+      reproducir(s.dibujar, reducido ? 0 : s.dur);
+      lanzarConfeti(16);
+      soltarCorazon();
+      setTimeout(function(){
+        escenario.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'center' });
+      }, 90);
+    });
+  });
+
+  /* ---------- Botón de fiesta ---------- */
+  document.getElementById('btn-fiesta').addEventListener('click', function(){
+    lanzarConfeti(120);
+    for (var i = 0; i < 10; i++) setTimeout(soltarCorazon, i * 160);
+  });
+})();
+</script>
+</body>
+</html>
